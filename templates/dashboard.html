@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% set title='SOC Dashboard' %}
+{% block content %}
+<section class="grid cards">
+  <div class="card"><span>Current Risk</span><strong id="riskScore">{{ latest.risk_score if latest else 0 }}/100</strong><small>Adaptive host risk score</small></div>
+  <div class="card"><span>Open Events</span><strong>{{ counts.open }}</strong><small>Total events: {{ counts.events }}</small></div>
+  <div class="card"><span>Critical Events</span><strong>{{ counts.critical }}</strong><small>High-priority response required</small></div>
+  <div class="card"><span>Queued Alerts</span><strong id="queuedAlerts">{{ counts.alerts }}</strong><small>Email/Telegram alert queue</small></div>
+</section>
+<section class="grid two">
+  <div class="panel">
+    <h2>Live System Monitoring</h2>
+    <div class="meter"><label>CPU <b id="cpuVal">{{ latest.cpu if latest else 0 }}%</b></label><progress id="cpuBar" value="{{ latest.cpu if latest else 0 }}" max="100"></progress></div>
+    <div class="meter"><label>RAM <b id="ramVal">{{ latest.ram if latest else 0 }}%</b></label><progress id="ramBar" value="{{ latest.ram if latest else 0 }}" max="100"></progress></div>
+    <div class="meter"><label>DISK <b id="diskVal">{{ latest.disk if latest else 0 }}%</b></label><progress id="diskBar" value="{{ latest.disk if latest else 0 }}" max="100"></progress></div>
+    <p class="muted">Connections: <b id="connVal">{{ latest.active_connections if latest else 0 }}</b> · Processes: <b id="procVal">{{ latest.process_count if latest else 0 }}</b></p>
+  </div>
+  <div class="panel">
+    <h2>Controlled Security Simulation</h2>
+    <p>Generate safe demo events to evaluate detection accuracy, response time, and system usability.</p>
+    <form method="post" action="{{ url_for('simulate') }}" class="button-row"><button name="type" value="intrusion">Simulate Intrusion</button><button name="type" value="dlp">Simulate DLP Leak</button><button name="type" value="baseline">Simulate Baseline Anomaly</button></form>
+  </div>
+</section>
+<section class="panel">
+  <h2>Recent Security Events</h2>
+  <div id="eventFeed">
+    {% for e in events %}<article class="event {{ e.severity }}"><strong>{{ e.title }}</strong><span>{{ e.ts }} · {{ e.category }} · Risk {{ e.risk_score }}</span><p>{{ e.detail }}</p></article>{% else %}<p>No events yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

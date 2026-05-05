@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% set title='Intelligent Threat Alerts' %}
+{% block content %}
+<section class="panel"><h2>Alert Queue</h2><table><thead><tr><th>Time</th><th>Channel</th><th>Recipient</th><th>Message</th><th>Status</th></tr></thead><tbody>{% for a in alerts %}<tr><td>{{ a.ts }}</td><td>{{ a.channel }}</td><td>{{ a.recipient }}</td><td>{{ a.message }}</td><td>{{ a.status }}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% set title='Evaluation Metrics' %}
+{% block content %}
+<section class="grid two"><div class="panel"><h2>Detection Evaluation</h2><p><b>Detection accuracy:</b> prototype indicator coverage measured by event classification and severity match during controlled simulations.</p><p><b>Response time:</b> alert creation occurs immediately when risk exceeds configured threshold.</p><p><b>System usability:</b> dashboards provide clear status, actions, and privacy controls for SOC users.</p><ul>{% for e in evals %}<li>{{ e.severity|title }} events: {{ e.count }}</li>{% endfor %}</ul></div><div class="panel"><h2>Latest Telemetry</h2><table><thead><tr><th>Time</th><th>CPU</th><th>RAM</th><th>Disk</th><th>Risk</th></tr></thead><tbody>{% for m in metrics %}<tr><td>{{ m.ts }}</td><td>{{ m.cpu }}%</td><td>{{ m.ram }}%</td><td>{{ m.disk }}%</td><td>{{ m.risk_score }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

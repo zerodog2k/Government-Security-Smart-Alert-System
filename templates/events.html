@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% set title='Security Events' %}
+{% block content %}
+<section class="panel"><h2>Event Investigation Queue</h2><table><thead><tr><th>Time</th><th>Category</th><th>Title</th><th>Severity</th><th>Risk</th><th>Status</th><th>Action</th></tr></thead><tbody>{% for e in events %}<tr><td>{{ e.ts }}</td><td>{{ e.category }}</td><td><b>{{ e.title }}</b><br><small>{{ e.detail }}</small></td><td><span class="pill {{ e.severity }}">{{ e.severity }}</span></td><td>{{ e.risk_score }}</td><td>{{ e.status }}</td><td>{% if e.status == 'open' %}<form method="post" action="{{ url_for('close_event', event_id=e.id) }}"><button>Close</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

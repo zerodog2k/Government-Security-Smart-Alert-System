@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% set title='Secure Access Portal' %}
+{% block content %}
+<section class="login-card">
+  <div>
+    <h2>Government Security – Smart Alert System</h2>
+    <p>Secure role-based access for SOC administrators and analysts.</p>
+    <div class="demo-box"><strong>Demo accounts</strong><br>Admin: admin / Admin@12345<br>Analyst: analyst / Analyst@12345</div>
+  </div>
+  <form method="post" class="panel form-panel">
+    <label>Username<input name="username" required autocomplete="username"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <button type="submit">Login Securely</button>
+    <p class="form-link">No account? <a href="{{ url_for('register') }}">Create a new analyst account</a></p>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% set title='Create Account' %}
+{% block content %}
+<section class="login-card">
+  <div>
+    <h2>Create GovShield Account</h2>
+    <p>Register as a SOC analyst. New accounts are created with analyst access for security. Admin access remains restricted to the system administrator.</p>
+    <div class="demo-box"><strong>Password rule</strong><br>Use at least 8 characters. For demo use, try a strong password such as <code>Student@123</code>.</div>
+  </div>
+  <form method="post" class="panel form-panel">
+    <label>Full Name<input name="full_name" required autocomplete="name" placeholder="Your full name"></label>
+    <label>Username<input name="username" required autocomplete="username" placeholder="e.g. nishan" minlength="3" maxlength="30"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+    <label>Phone<input name="phone" autocomplete="tel" placeholder="+977-98XXXXXXXX"></label>
+    <label>Department<input name="department" placeholder="Security Operations"></label>
+    <label>Password<input name="password" type="password" required autocomplete="new-password" minlength="8"></label>
+    <label>Confirm Password<input name="confirm_password" type="password" required autocomplete="new-password" minlength="8"></label>
+    <button type="submit">Create Account</button>
+    <p class="form-link">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+  </form>
+</section>
+{% endblock %}

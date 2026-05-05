@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% set title='Data-Leakage Prevention' %}
+{% block content %}
+<section class="grid two"><form method="post" class="panel form-panel"><h2>Create DLP Test File</h2><label>Filename<input name="filename" value="manual_test.txt"></label><label>Test content<textarea name="content" rows="8">confidential sample token and citizen@example.gov.np</textarea></label><button>Create and Scan</button></form><div class="panel"><h2>Watched Folder</h2><p class="muted">Files in <code>dlp_watch/</code> are scanned for sensitive patterns. Do not place real citizen records in this prototype.</p><ul>{% for f in files %}<li>{{ f }}</li>{% endfor %}</ul></div></section>
+{% endblock %}
